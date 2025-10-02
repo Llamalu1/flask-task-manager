@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<body>
+<h1>Welcome to Your Task Manager ✅</h1>
+
+<!-- Form always redirects to log in -->
+<div class="container-fluid my-5">
+    <div class="task-container">
+        <form method="GET" action="{{ url_for('login') }}" style="margin-bottom:20px;">
+            <input type="text" name="title" placeholder="Enter a new task" required
+                   class="task-box" style="padding: 8px; width: 587px;">
+
+    <div class="col-12 col-md-4 mt-2 mt-md-0">
+        <button type="submit" class="btn btn-custom">Add Task</button>
+    </div>
+</div>
+    </form>
+
+
+<div class="d-flex justify-content-end gap-2 mt-3">
+    <form action="{{ url_for('login') }}">
+        <button class="btn btn-success btn-sm" type="submit">Log In</button>
+    </form>
+
+    <form action="{{ url_for('register') }}">
+        <button class="btn btn-outline-primary btn-sm" type="submit">Sign Up</button>
+    </form>
+</div>
+
+
+</body>
+{% endblock %}

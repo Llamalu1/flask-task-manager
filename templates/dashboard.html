@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container dashboard-container my-10">
+    <h1 class="text-lg_form">Welcome to Your Dashboard</h1>
+    <p>Hello, {{ current_user.username }}! You have {{ tasks|length }} task(s).</p>
+</div>
+
+<!-- Add Task Form -->
+<div class="row mb-3">
+    <form method="POST" action="{{ url_for('dashboard') }}" class="row mb-3">
+        <div class="col-12 col-md-8">
+        <input type="text" name="title" placeholder="Enter a new task" required
+               class="form-control">
+        </div>
+        <div class="col-12 col-md-4 mt-2 mt-md-0">
+            <button type="submit"  class="btn btn-custom" >Add Task</button>
+        </div>
+    </form>
+</div>
+
+<!-- Tasks Table -->
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Task</th>
+            <th scope="col">Done</th>
+            <th scope="col">Delete</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td class="{% if task.done %} completed{% endif %}">
+                {{task.title}}
+            </td>
+            <td class="text-center">
+                <form method="POST" action="{{ url_for('toggle_task', task_id=task.id) }}">
+                    <input type="checkbox" name="done"
+                           onchange="this.form.submit()"
+                           {% if task.done %}checked{% endif %}>
+                </form>
+            </td>
+            <td class="text-center">
+                <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}" style="display:inline;">
+                    <button type="submit" class="delete-btn" >
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </form>
+            </td>
+
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="12">No tasks yet.</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<body>
+<div class="container success-container my-10">
+    <div class="card">
+        <div class="card-header">
+            <h1 class="text-brown">✅ Success!</h1>
+        </div>
+        <div class="card-body">
+            <h2>{{user.username }} was added successfully 🎉</h2>
+            <p>You have been logged in successfully.</p>
+        </div>
+        <div class="card-footer">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-light">View All Tasks</a>
+
+            <a href="{{ url_for('home') }}" class="btn btn-light">Return Home</a>
+        </div>
+    </div>
+</div>
+</body>
+{% endblock %}
