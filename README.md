@@ -18,7 +18,7 @@ It allows users to register, log in, and manage personal task lists with options
 ---
 
 ## 📺 Screenshot
-![Screenshot 2025-10-02 at 3.30.20 PM.png](..%2F..%2F..%2FDesktop%2FScreenshot%202025-10-02%20at%203.30.20%E2%80%AFPM.png)
+![Dashboard Screenshot](static/images/screenshot.png)
 ---
 
 
@@ -39,7 +39,7 @@ It allows users to register, log in, and manage personal task lists with options
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/flask-task-manager.git
+git clone https://github.com/Llamalu1/flask-task-manager.git
 cd flask-task-manager
 
 
